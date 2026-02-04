@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Учёт ремонта компьютерного оборудования</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Сервисный отдел</p>
+          <h1>Учёт ремонта компьютерного оборудования</h1>
+          <p class="subtitle">
+            Следите за заявками, сроками и ответственными мастерами. Добавляйте новые работы и
+            контролируйте статус ремонта в одном месте.
+          </p>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <span id="totalCount">0</span>
+            <small>Всего заявок</small>
+          </div>
+          <div>
+            <span id="inProgressCount">0</span>
+            <small>В работе</small>
+          </div>
+          <div>
+            <span id="readyCount">0</span>
+            <small>Готово к выдаче</small>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="card">
+          <h2>Новая заявка</h2>
+          <form id="repairForm" class="form">
+            <label>
+              Клиент
+              <input type="text" name="client" placeholder="Иванов И.И." required />
+            </label>
+            <label>
+              Контакт
+              <input type="tel" name="contact" placeholder="+7 (900) 000-00-00" required />
+            </label>
+            <label>
+              Оборудование
+              <input type="text" name="device" placeholder="Ноутбук Dell Latitude" required />
+            </label>
+            <label>
+              Серийный номер
+              <input type="text" name="serial" placeholder="SN-000000" />
+            </label>
+            <label>
+              Проблема
+              <textarea name="issue" rows="3" placeholder="Не включается, запах гари" required></textarea>
+            </label>
+            <label>
+              Приоритет
+              <select name="priority" required>
+                <option value="Низкий">Низкий</option>
+                <option value="Средний" selected>Средний</option>
+                <option value="Высокий">Высокий</option>
+              </select>
+            </label>
+            <label>
+              Ответственный
+              <input type="text" name="engineer" placeholder="Петров А.А." required />
+            </label>
+            <label>
+              Срок завершения
+              <input type="date" name="deadline" required />
+            </label>
+            <button type="submit">Добавить заявку</button>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2>Активные заявки</h2>
+              <p class="muted">Последние заявки сервисного отдела.</p>
+            </div>
+            <div class="filters">
+              <label>
+                Статус
+                <select id="statusFilter">
+                  <option value="">Все</option>
+                  <option value="Принята">Принята</option>
+                  <option value="В диагностике">В диагностике</option>
+                  <option value="В ремонте">В ремонте</option>
+                  <option value="Готово">Готово</option>
+                </select>
+              </label>
+              <label>
+                Поиск
+                <input id="searchInput" type="search" placeholder="Клиент или оборудование" />
+              </label>
+            </div>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Клиент</th>
+                  <th>Оборудование</th>
+                  <th>Проблема</th>
+                  <th>Ответственный</th>
+                  <th>Срок</th>
+                  <th>Статус</th>
+                  <th>Приоритет</th>
+                </tr>
+              </thead>
+              <tbody id="repairsTable"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
